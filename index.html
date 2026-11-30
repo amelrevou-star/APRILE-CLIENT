@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="LOGOAPRILECP.jpg" />
+  <link rel="apple-touch-icon" href="LOGOAPRILECP.jpg" />
+  <title>Aprile Supply — Supplier Ayam Segar & Beku Jabodetabek</title>
+  <meta name="description" content="Aprile Supply menghadirkan potongan ayam segar dan beku berkualitas food-grade, bersertifikat Halal dan NKV, untuk kebutuhan rumah tangga dan bisnis kuliner area Jabodetabek." />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://aprilesupply.com/" />
+  <meta property="og:title"       content="Aprile Supply — Supplier Ayam Segar & Beku Jabodetabek" />
+  <meta property="og:description" content="Solusi supply ayam segar & beku bersertifikat Halal dan NKV untuk rumah tangga dan bisnis kuliner area Jabodetabek. Gratis ongkir, pengiriman terjamin." />
+  <meta property="og:image"       content="BANNER.webp" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"      content="id_ID" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Aprile Supply — Supplier Ayam Segar & Beku Jabodetabek" />
+  <meta name="twitter:description" content="Solusi supply ayam segar & beku bersertifikat Halal dan NKV untuk rumah tangga dan bisnis kuliner area Jabodetabek." />
+  <meta name="twitter:image"      content="BANNER.webp" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-green':   '#155724',
+            'emerald-brand': '#166534',
+            'footer-green':  '#0F3D19',
+            'mint-bg':       '#F4F9F5',
+            'mint-light':    '#F2F8F4',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Global ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; font-family: 'DM Sans', system-ui, sans-serif; }
+
+    /* ── Navbar ── */
+    #navbar { transition: box-shadow 0.3s; }
+    #navbar.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+
+    /* ── Serif headings ── */
+    h1, h2 { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* ── Hero image ── */
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.25rem;
+    }
+
+    /* ── Product card hover ── */
+    .product-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(21,87,36,0.12); }
+
+    /* ── Partner logo strip ── */
+    .partner-logo {
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid #d1fae5;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background: #f0fdf4;
+      font-weight: 600;
+      color: #155724;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Mobile menu drawer ── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ── Scroll margin for anchors ── */
+    section[id] { scroll-margin-top: 72px; }
+
+    /* ── Fade-in on scroll ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Stagger delays untuk kartu produk & ikon */
+    .fade-up.delay-1 { transition-delay: 0.08s; }
+    .fade-up.delay-2 { transition-delay: 0.16s; }
+    .fade-up.delay-3 { transition-delay: 0.24s; }
+    .fade-up.delay-4 { transition-delay: 0.32s; }
+    .fade-up.delay-5 { transition-delay: 0.40s; }
+    .fade-up.delay-6 { transition-delay: 0.48s; }
+    .fade-up.delay-7 { transition-delay: 0.56s; }
+    .fade-up.delay-8 { transition-delay: 0.64s; }
+    /* Fallback: jika JS tidak jalan, semua tetap terlihat */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body class="text-gray-800 bg-white">
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 — NAVBAR
+═══════════════════════════════════════════════ -->
+<header id="navbar" class="sticky top-0 z-50 bg-white border-b border-gray-100">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="#beranda" class="flex items-center gap-2 flex-shrink-0">
+      <img src="LOGOAPRILECP.jpg" alt="Logo Aprile Supply" class="h-16 w-auto object-contain" width="160" height="64" />
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+      <a href="#beranda"      class="hover:text-brand-green transition-colors">Beranda</a>
+      <a href="#tentang-kami" class="hover:text-brand-green transition-colors">Tentang Kami</a>
+      <a href="#produk-kami"  class="hover:text-brand-green transition-colors">Produk Kami</a>
+      <a href="#kemitraan"    class="hover:text-brand-green transition-colors">Kemitraan</a>
+      <a href="#faq"          class="hover:text-brand-green transition-colors">FAQ</a>
+      <a href="#kontak"       class="hover:text-brand-green transition-colors">Kontak</a>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20dari%20website%20mau%20tanya-tanya%20dan%20konsultasi%20kebutuhan%20ayam"
+       target="_blank" rel="noopener"
+       class="hidden md:inline-flex items-center gap-2 bg-brand-green hover:bg-emerald-brand text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Konsultasi
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" aria-label="Buka menu" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
+      <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
+    <nav class="flex flex-col px-4 py-3 gap-1 text-sm font-medium text-gray-700">
+      <a href="#beranda"      class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">Beranda</a>
+      <a href="#tentang-kami" class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">Tentang Kami</a>
+      <a href="#produk-kami"  class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">Produk Kami</a>
+      <a href="#kemitraan"    class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">Kemitraan</a>
+      <a href="#faq"          class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">FAQ</a>
+      <a href="#kontak"       class="py-2.5 hover:text-brand-green transition-colors" onclick="closeMenu()">Kontak</a>
+      <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20dari%20website%20mau%20tanya-tanya%20dan%20konsultasi%20kebutuhan%20ayam"
+         target="_blank" rel="noopener"
+         class="mt-2 flex items-center justify-center gap-2 bg-brand-green text-white font-semibold py-3 rounded-lg min-h-[48px] transition-colors active:bg-emerald-brand"
+         onclick="closeMenu()">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        Konsultasi via WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════════════ -->
+<section id="beranda" class="bg-mint-light">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 md:py-20">
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+
+      <!-- Text Side -->
+      <div class="flex-1 order-2 md:order-1 text-center md:text-left fade-up">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-1.5 bg-green-100 text-brand-green text-xs font-semibold px-3 py-1.5 rounded-full mb-5 uppercase tracking-wide">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+          Pengiriman Area Jabodetabek
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-green leading-tight mb-5">
+          Biar Kami Urus Ayamnya,<br class="hidden sm:block" /> Kamu Fokus Masaknya!
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg mx-auto md:mx-0">
+          Solusi supply bahan baku ayam segar &amp; beku bersertifikat <strong class="text-brand-green">Halal</strong> dan <strong class="text-brand-green">NKV</strong> untuk kebutuhan Rumah Tangga maupun Bisnis Kuliner.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20dari%20website%20mau%20tanya-tanya%20dan%20konsultasi%20kebutuhan%20ayam"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-emerald-brand text-white font-semibold text-base px-7 py-3.5 rounded-xl min-h-[52px] w-full sm:w-auto transition-colors shadow-md shadow-green-200">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+            Konsultasi Sekarang
+          </a>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-base px-7 py-3.5 rounded-xl min-h-[52px] w-full sm:w-auto transition-colors">
+            <!-- Shopee bag icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- Image Side -->
+      <div class="flex-1 order-1 md:order-2 w-full max-w-sm md:max-w-none fade-up delay-2">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl" style="aspect-ratio: 4/3;">
+          <img src="BG8CP.png" alt="Produk Ayam Segar Aprile Supply"
+               class="hero-img" loading="eager" fetchpriority="high" width="800" height="600" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2 — TENTANG KAMI
+═══════════════════════════════════════════════ -->
+<section id="tentang-kami" class="bg-white">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 md:py-20">
+
+    <!-- Label + Headline -->
+    <div class="text-center mb-12 fade-up">
+      <span class="inline-block text-xs font-bold tracking-widest text-brand-green uppercase mb-3">Tentang Aprile Supply</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 leading-tight">
+        Bahan Baku Ayam Berkualitas untuk<br class="hidden sm:block" /> Kebutuhan Harian Anda
+      </h2>
+      <p class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+        Aprile Supply menghadirkan potongan ayam segar dan beku berkualitas food-grade yang diproses secara higienis dan terukur. Baik untuk hidangan rumahan maupun menu andalan bisnis kuliner Anda, kami siap menjaga kualitas stok dan kelancaran suplai harian di area Jabodetabek.
+      </p>
+    </div>
+
+    <!-- Icon Bar -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+
+      <!-- IC1 — Sertifikasi NKV -->
+      <div class="flex flex-col items-center text-center group fade-up delay-1">
+        <div class="w-36 h-36 rounded-2xl bg-mint-light border-2 border-green-200 flex items-center justify-center mb-4 group-hover:bg-green-100 group-hover:border-brand-green transition-colors overflow-hidden shadow-sm">
+          <img src="IC6CP.png" alt="Sertifikasi NKV" class="w-full h-full object-contain p-1" width="144" height="144" />
+        </div>
+        <h3 class="font-bold text-brand-green text-sm mb-1">Sertifikasi NKV</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">Diproduksi dari RPHU berstandar higienis dan nomor kontrol veteriner resmi.</p>
+      </div>
+
+      <!-- IC2 — Kualitas Terjamin -->
+      <div class="flex flex-col items-center text-center group fade-up delay-2">
+        <div class="w-36 h-36 rounded-2xl bg-mint-light border-2 border-green-200 flex items-center justify-center mb-4 group-hover:bg-green-100 group-hover:border-brand-green transition-colors overflow-hidden shadow-sm">
+          <img src="IC7CP.png" alt="Kualitas Terjamin" class="w-full h-full object-contain p-1" width="144" height="144" />
+        </div>
+        <h3 class="font-bold text-brand-green text-sm mb-1">Kualitas Terjamin</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">Melalui proses penyortiran ketat untuk memastikan daging ayam tetap segar, bersih, dan higienis.</p>
+      </div>
+
+      <!-- IC3 — Tanpa Pengawet -->
+      <div class="flex flex-col items-center text-center group fade-up delay-3">
+        <div class="w-36 h-36 rounded-2xl bg-mint-light border-2 border-green-200 flex items-center justify-center mb-4 group-hover:bg-green-100 group-hover:border-brand-green transition-colors overflow-hidden shadow-sm">
+          <img src="IC10CP.jpg" alt="Tanpa Bahan Pengawet" class="w-full h-full object-contain p-1" width="144" height="144" />
+        </div>
+        <h3 class="font-bold text-brand-green text-sm mb-1">Tanpa Bahan Pengawet</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">Dijaga kesegarannya melalui sistem rantai dingin (cold chain) tanpa bahan pengawet kimia.</p>
+      </div>
+
+      <!-- IC4 — Tanpa Perasa Buatan -->
+      <div class="flex flex-col items-center text-center group fade-up delay-4">
+        <div class="w-36 h-36 rounded-2xl bg-mint-light border-2 border-green-200 flex items-center justify-center mb-4 group-hover:bg-green-100 group-hover:border-brand-green transition-colors overflow-hidden shadow-sm">
+          <img src="IC11CP.jpg" alt="Tanpa Perasa & Pewarna Buatan" class="w-full h-full object-contain p-1" width="144" height="144" />
+        </div>
+        <h3 class="font-bold text-brand-green text-sm mb-1">Tanpa Perasa &amp; Pewarna Buatan</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">Warna dan rasa alami daging ayam murni tanpa tambahan zat sintetis berbahaya.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3 — KATALOG PRODUK
+═══════════════════════════════════════════════ -->
+<section id="produk-kami" class="bg-mint-bg">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 md:py-20">
+
+    <!-- Header -->
+    <div class="text-center mb-12 fade-up">
+      <span class="inline-block text-xs font-bold tracking-widest text-brand-green uppercase mb-3">Katalog Produk</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 leading-tight">
+        Pilihan Potongan Ayam Sesuai<br class="hidden sm:block" /> Kebutuhan Dapur Anda
+      </h2>
+      <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
+        Tersedia dalam kemasan eceran praktis hingga partai besar untuk restoran, katering, dan UMKM kuliner.
+      </p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Card helper: repeated 8 times -->
+      <!-- PD1 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-1">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD1.webp" alt="Ayam Karkas Broiler 0.3-0.4 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Ayam Karkas Broiler</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">0.3 – 0.4 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Cocok untuk ayam bakar/goreng utuh porsi personal atau pecel ayam.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD2 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-2">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD2.webp" alt="Ayam Karkas Broiler 0.8-0.9 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Ayam Karkas Broiler</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">0.8 – 0.9 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Ukuran standar favorit warung makan, katering, dan masakan rumahan.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD3 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-3">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD3.webp" alt="Ayam Karkas Broiler 0.9-1.0 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Ayam Karkas Broiler</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">0.9 – 1.0 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Karkas ukuran besar dengan daging lebih tebal untuk berbagai olahan.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD4 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-4">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD4.webp" alt="Ayam Parting 4 Pcs"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Ayam Parting 4 Pcs Siap Masak</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">0.7 – 0.8 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Praktis tanpa perlu memotong ulang, langsung siap bumbu.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD5 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-5">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD5.webp" alt="Paha Ayam Fillet 2 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Paha Ayam Fillet</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">2 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Tanpa tulang dan lebih juicy, ideal untuk chicken karaage, teriyaki, rice bowl, dan sate.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD6 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-6">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD6.webp" alt="Dada Ayam Fillet 2 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Dada Ayam Fillet</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">2 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Tanpa tulang dan rendah lemak, ideal untuk chicken katsu, sate taichan, dan katering sehat.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD7 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-7">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD7.webp" alt="Sayap Ayam Utuh 2 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Sayap Ayam Utuh</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">2 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Ukuran seragam untuk spicy wings, saus pedas manis, atau menu bakaran.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+      <!-- PD8 -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col fade-up delay-8">
+        <div class="relative overflow-hidden" style="aspect-ratio:4/3;">
+          <img src="PD8.webp" alt="Kulit Ayam Utuh 2 Kg"
+               class="w-full h-full object-contain bg-white" loading="lazy" width="400" height="300" />
+
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <h3 class="font-bold text-gray-900 text-sm mb-1">Kulit Ayam Utuh</h3>
+          <p class="text-brand-green font-semibold text-xs mb-1">2 Kg</p>
+          <p class="text-gray-500 text-xs leading-relaxed flex-1">Lembaran kulit bersih pilihan, ideal untuk kulit ayam krispi, sate kulit, atau kaldu/minyak ayam.</p>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener"
+             class="mt-4 flex items-center justify-center gap-2 border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white font-semibold text-xs py-2.5 rounded-lg transition-colors min-h-[44px] w-full">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4 — SEGMENTASI LAYANAN & MITRA
+═══════════════════════════════════════════════ -->
+<section id="kemitraan" class="bg-white">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 md:py-20">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest text-brand-green uppercase mb-3">Layanan Kami</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
+        Solusi untuk Semua Kebutuhan
+      </h2>
+    </div>
+
+    <!-- B2B + B2C Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+
+      <!-- B2B Card -->
+      <div class="rounded-2xl overflow-hidden border border-green-100 shadow-sm flex flex-col fade-up delay-1">
+        <div class="bg-brand-green px-6 pt-6 pb-0 flex flex-col items-start">
+          <span class="text-xs font-bold tracking-widest text-green-200 uppercase mb-1">Untuk Bisnis</span>
+          <h3 class="text-lg font-extrabold text-white mb-1">Mitra Bisnis Kuliner</h3>
+          <p class="text-green-200 text-xs mb-3">(HORECA)</p>
+          <!-- Illustration B2B -->
+          <div class="w-full overflow-hidden" style="height:220px; margin-left:-1.5rem; margin-right:-1.5rem; width:calc(100% + 3rem);">
+            <img src="CR5CP.png" alt="Mitra Bisnis Kuliner" class="w-full h-full object-cover" width="600" height="220" style="object-position: center 30%; transform: scale(1.15); transform-origin: center 30%;" />
+          </div>
+        </div>
+        <div class="bg-mint-light px-6 py-6 flex flex-col flex-1">
+          <ul class="space-y-3 mb-6 flex-1">
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-brand-green flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Harga Grosir</strong> — lebih hemat untuk volume besar
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-brand-green flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Prioritas Kirim</strong> — jadwal pengiriman terjamin
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-brand-green flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Stok Terjamin</strong> — ketersediaan konsisten setiap hari
+            </li>
+          </ul>
+          <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20pengunjung%20website%20dan%20mau%20konsultasi%20stok%20serta%20harga%20ayam."
+             target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 bg-brand-green hover:bg-emerald-brand text-white font-semibold py-3.5 rounded-xl min-h-[52px] transition-colors text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+            Daftar Mitra Grosir
+          </a>
+        </div>
+      </div>
+
+      <!-- B2C Card -->
+      <div class="rounded-2xl overflow-hidden border border-green-100 shadow-sm flex flex-col fade-up delay-2">
+        <div class="bg-emerald-brand px-6 pt-6 pb-0 flex flex-col items-start">
+          <span class="text-xs font-bold tracking-widest text-green-200 uppercase mb-1">Untuk Rumah Tangga</span>
+          <h3 class="text-lg font-extrabold text-white mb-1">Rumah Tangga &amp; Keluarga</h3>
+          <p class="text-green-200 text-xs mb-3">(B2C)</p>
+          <!-- Illustration B2C -->
+          <div class="w-full overflow-hidden" style="height:220px; margin-left:-1.5rem; margin-right:-1.5rem; width:calc(100% + 3rem);">
+            <img src="CR4CP.png" alt="Rumah Tangga & Keluarga" class="w-full h-full object-cover" width="600" height="220" style="object-position: center 20%;" />
+          </div>
+        </div>
+        <div class="bg-mint-light px-6 py-6 flex flex-col flex-1">
+          <ul class="space-y-3 mb-6 flex-1">
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-emerald-brand flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Kemasan Higienis</strong> — bersih dan aman untuk keluarga
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-emerald-brand flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Praktis Siap Masak</strong> — langsung olah tanpa repot
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-700">
+              <span class="w-5 h-5 rounded-full bg-emerald-brand flex items-center justify-center flex-shrink-0">
+                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <strong>Promo Marketplace</strong> — hemat lebih banyak di Shopee
+            </li>
+          </ul>
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294"
+             target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 bg-emerald-brand hover:bg-brand-green text-white font-semibold py-3.5 rounded-xl min-h-[52px] transition-colors text-sm">
+            <!-- Shopee-style icon -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Pesan Sekarang di Shopee
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /B2B B2C cards -->
+
+    <!-- ── Mitra Usaha ── -->
+    <div class="text-center mb-8">
+      <span class="inline-block text-xs font-bold tracking-widest text-brand-green uppercase mb-3">Didukung Oleh</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 mb-3">Mitra Usaha Kami</h2>
+      <p class="text-gray-500 text-sm max-w-xl mx-auto">
+        Dipercaya dan didukung oleh lini suplai serta mitra usaha kuliner untuk menjaga kualitas bahan baku tetap konsisten.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT1CP.png" alt="Mitra 1" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT2CP.png" alt="Mitra 2" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT3CP.png" alt="Mitra 3" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT4CP.jpg" alt="Mitra 4" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT5CP.jpg" alt="Mitra 5" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center" style="height:72px; min-width:120px;">
+        <img src="MT8.jfif" alt="Mitra 6" class="h-full w-auto object-contain" width="120" height="48" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5 — FAQ
+═══════════════════════════════════════════════ -->
+<section id="faq" class="bg-mint-bg">
+  <div class="max-w-[800px] mx-auto px-4 sm:px-6 py-16 md:py-20">
+
+    <div class="text-center mb-10 fade-up">
+      <span class="inline-block text-xs font-bold tracking-widest text-brand-green uppercase mb-3">FAQ</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">
+        Pertanyaan yang Sering Ditanyakan
+      </h2>
+    </div>
+
+    <div class="space-y-3 fade-up">
+
+      <!-- FAQ 1 -->
+      <details class="bg-white rounded-2xl border border-green-100 shadow-sm group">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-gray-800 text-sm sm:text-base">
+          Berapa minimum order untuk pembelian?
+          <svg class="w-5 h-5 flex-shrink-0 text-brand-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+          Untuk pembelian eceran tidak ada minimum order — bisa pesan langsung via Shopee. Untuk pembelian grosir/mitra bisnis, silakan hubungi admin WhatsApp kami untuk mendapatkan penawaran harga dan ketentuan volume minimum sesuai jenis produk.
+        </p>
+      </details>
+
+      <!-- FAQ 2 -->
+      <details class="bg-white rounded-2xl border border-green-100 shadow-sm group">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-gray-800 text-sm sm:text-base">
+          Area pengiriman mana saja yang dilayani?
+          <svg class="w-5 h-5 flex-shrink-0 text-brand-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+          Kami melayani pengiriman ke seluruh area <strong>Jabodetabek</strong> (Jakarta, Bogor, Depok, Tangerang, Bekasi). Pembelian melalui Shopee mengikuti ketentuan pengiriman marketplace. Untuk pengiriman langsung dalam jumlah besar, hubungi kami untuk penjadwalan.
+        </p>
+      </details>
+
+      <!-- FAQ 3 -->
+      <details class="bg-white rounded-2xl border border-green-100 shadow-sm group">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-gray-800 text-sm sm:text-base">
+          Apakah produk sudah bersertifikat Halal?
+          <svg class="w-5 h-5 flex-shrink-0 text-brand-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+          Ya. Seluruh produk Aprile Supply diproses dari RPHU (Rumah Potong Hewan Unggas) yang telah bersertifikat <strong>Halal MUI</strong> dan memiliki <strong>Nomor Kontrol Veteriner (NKV)</strong> resmi dari Dinas Peternakan. Jaminan higienitas dan kehalalan menjadi standar kami sejak awal rantai produksi.
+        </p>
+      </details>
+
+      <!-- FAQ 4 -->
+      <details class="bg-white rounded-2xl border border-green-100 shadow-sm group">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-gray-800 text-sm sm:text-base">
+          Bagaimana cara menjaga kesegaran produk saat pengiriman?
+          <svg class="w-5 h-5 flex-shrink-0 text-brand-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+          Produk dikirim menggunakan sistem <strong>rantai dingin (cold chain)</strong> — dikemas dengan insulasi dan es gel untuk menjaga suhu tetap optimal selama perjalanan. Tanpa bahan pengawet kimia, kesegaran dijaga murni lewat kontrol suhu dari gudang hingga tangan Anda.
+        </p>
+      </details>
+
+      <!-- FAQ 5 -->
+      <details class="bg-white rounded-2xl border border-green-100 shadow-sm group">
+        <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-semibold text-gray-800 text-sm sm:text-base">
+          Apakah bisa pesan dengan gramasi atau potongan khusus?
+          <svg class="w-5 h-5 flex-shrink-0 text-brand-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+          Untuk kebutuhan bisnis dengan spesifikasi khusus (gramasi tertentu, potongan custom, atau volume besar), kami menerima konsultasi langsung via WhatsApp. Tim kami akan menyesuaikan ketersediaan stok dan harga terbaik untuk kebutuhan dapur Anda.
+        </p>
+      </details>
+
+    </div>
+
+    <!-- CTA bawah FAQ -->
+    <div class="mt-10 text-center fade-up">
+      <p class="text-gray-500 text-sm mb-4">Masih ada pertanyaan lain?</p>
+      <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20punya%20pertanyaan%20seputar%20produk"
+         target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-brand-green hover:bg-emerald-brand text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        Tanya via WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6 — CONVERSION BANNER
+═══════════════════════════════════════════════ -->
+<section class="bg-emerald-brand">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 md:py-20 text-center text-white">
+    <span class="inline-block text-xs font-bold tracking-widest text-green-200 uppercase mb-4">Mulai Sekarang</span>
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+      Siap Stok Ayam Segar &amp; Higienis Hari Ini?
+    </h2>
+    <p class="text-green-100 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
+      Nikmati layanan <strong class="text-white">Gratis Ongkir</strong> area Jabodetabek. Konsultasikan kebutuhan gramasi dan volume usaha Anda bersama tim kami.
+    </p>
+    <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20pengunjung%20website%20tertarik%20konsultasi%20untuk%20kebutuhan%20supply%20ayam%3F"
+       target="_blank" rel="noopener"
+       class="inline-flex items-center justify-center gap-2 bg-white text-brand-green hover:bg-green-50 font-bold text-base px-8 py-4 rounded-xl min-h-[56px] transition-colors shadow-lg w-full sm:w-auto">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Daftar Mitra Grosir
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6 — FOOTER
+═══════════════════════════════════════════════ -->
+<footer id="kontak" class="bg-footer-green text-white">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
+
+      <!-- Col 1: Brand -->
+      <div>
+        <img src="LOGOAPRILECP.jpg" alt="Logo Aprile Supply" class="h-14 w-auto object-contain mb-4" width="140" height="56" />
+        <p class="text-white/80 text-sm leading-relaxed mb-5">
+          Supplier ayam segar &amp; beku bersertifikat Halal dan NKV untuk kebutuhan rumah tangga dan bisnis kuliner area Jabodetabek.
+        </p>
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3">
+          <!-- Instagram — putih -->
+          <a href="https://www.instagram.com/aprileofficial.id/" target="_blank" rel="noopener" aria-label="Instagram"
+             class="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 bg-white/20">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <!-- Shopee — putih -->
+          <a href="https://shopee.co.id/aprileofficial?page=0&shopCollection=277599294" target="_blank" rel="noopener" aria-label="Shopee"
+             class="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 bg-white/20">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </a>
+          <!-- TikTok — putih -->
+          <a href="https://www.tiktok.com/@aprileofficial.id" target="_blank" rel="noopener" aria-label="TikTok"
+             class="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 bg-white/20">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.13 8.13 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Kontak & Lokasi -->
+      <div>
+        <h4 class="font-bold text-white text-base mb-4">Hubungi Kami</h4>
+
+        <!-- Embedded Google Maps -->
+        <a href="https://maps.app.goo.gl/hQ5eJvgTfHnYX3A7A" target="_blank" rel="noopener" class="block">
+          <div class="rounded-xl overflow-hidden mb-4 border border-white/10 relative" style="height:160px;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.3!2d106.8481422!3d-6.3563142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec43db909f2b%3A0x755dc010e8353e15!2sKUBIK%20LOGISTICS!5e0!3m2!1sid!2sid!4v1"
+              width="100%" height="160" style="border:0; display:block; pointer-events:none;" allowfullscreen=""
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Lokasi Aprile Supply">
+            </iframe>
+            <!-- overlay transparan agar klik diteruskan ke link -->
+            <div class="absolute inset-0"></div>
+          </div>
+        </a>
+
+        <ul class="space-y-3 text-sm text-white">
+          <li class="flex items-start gap-3">
+            <svg class="w-4 h-4 mt-0.5 flex-shrink-0 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <a href="https://maps.app.goo.gl/hQ5eJvgTfHnYX3A7A" target="_blank" rel="noopener"
+               class="text-white hover:text-green-200 transition-colors leading-relaxed">
+              Lihat Lokasi di Google Maps ↗
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L0 24l6.29-1.519A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.384l-.361-.214-3.735.902.936-3.628-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+            <a href="https://wa.me/6285284527033?text=Halo%20Aprile%20Supply%2C%20saya%20pengunjung%20website%20mau%20konsultasi%3F"
+               target="_blank" rel="noopener" class="text-white font-medium hover:text-green-200 transition-colors">
+              Hub. Admin
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Jam Operasional -->
+      <div>
+        <h4 class="font-bold text-white text-base mb-4">Jam Operasional</h4>
+        <ul class="space-y-2 text-sm">
+          <li class="flex justify-between gap-4">
+            <span class="text-white/80">Senin – Jumat</span>
+            <span class="text-white font-medium">09:00 – 17:00 WIB</span>
+          </li>
+          <li class="flex justify-between gap-4">
+            <span class="text-white/80">Sabtu</span>
+            <span class="text-white font-medium">09:00 – 16:00 WIB</span>
+          </li>
+          <li class="flex justify-between gap-4">
+            <span class="text-white/80">Minggu</span>
+            <span class="text-white/60 font-medium">Libur</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white/70 leading-relaxed">
+          Respons WhatsApp dalam jam operasional. Di luar jam tersebut, pesan akan dibalas pada hari kerja berikutnya.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+      <p>© 2026 Aprile Supply. Semua hak dilindungi.</p>
+      <p>Supplier Ayam Segar &amp; Beku · Area Jabodetabek</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     BACK TO TOP BUTTON
+═══════════════════════════════════════════════ -->
+<button id="back-to-top" aria-label="Kembali ke atas"
+  class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-brand-green text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-emerald-brand">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+  </svg>
+</button>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT — Navbar scroll shadow + Hamburger
+═══════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll shadow
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Hamburger toggle
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen   = document.getElementById('icon-open');
+  const iconClose  = document.getElementById('icon-close');
+  let   menuOpen   = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    iconOpen.classList.toggle('hidden',  menuOpen);
+    iconClose.classList.toggle('hidden', !menuOpen);
+    hamburger.setAttribute('aria-label', menuOpen ? 'Tutup menu' : 'Buka menu');
+  });
+
+  function closeMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+  }
+
+  // Close menu on outside click
+  document.addEventListener('click', (e) => {
+    if (menuOpen && !hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  // ── Back to Top ──
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      backToTop.classList.remove('opacity-0', 'pointer-events-none');
+      backToTop.classList.add('opacity-100');
+    } else {
+      backToTop.classList.add('opacity-0', 'pointer-events-none');
+      backToTop.classList.remove('opacity-100');
+    }
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Fade-in on scroll (IntersectionObserver) ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // animasi hanya sekali
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+  } else {
+    // Fallback untuk browser lama: tampilkan semua langsung
+    fadeEls.forEach(el => el.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
