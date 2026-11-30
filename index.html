@@ -886,6 +886,87 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   });
 
+  // ── Custom Events — Data Layer ──
+
+  // 1. click_shopee_order & click_shopee_product (per produk)
+  document.querySelectorAll('a[href*="shopee.co.id"]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var productName = '';
+      var card = el.closest('.product-card');
+      if (card) {
+        var h3 = card.querySelector('h3');
+        var size = card.querySelector('.text-brand-green');
+        productName = (h3 ? h3.innerText : '') + (size ? ' ' + size.innerText : '');
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'click_shopee_product',
+          product_name: productName.trim()
+        });
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'click_shopee_order' });
+      }
+    });
+  });
+
+  // 2. click_daftar_mitra
+  document.querySelectorAll('a').forEach(function(el) {
+    if (el.innerText && el.innerText.trim().includes('Daftar Mitra Grosir')) {
+      el.addEventListener('click', function() {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'click_daftar_mitra' });
+      });
+    }
+  });
+
+  // 3. click_faq
+  document.querySelectorAll('details').forEach(function(el) {
+    el.addEventListener('toggle', function() {
+      if (el.open) {
+        var question = el.querySelector('summary') ? el.querySelector('summary').innerText.trim() : '';
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'click_faq',
+          faq_question: question
+        });
+      }
+    });
+  });
+
+  // 4. click_instagram
+  var igLink = document.querySelector('a[href*="instagram.com"]');
+  if (igLink) {
+    igLink.addEventListener('click', function() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'click_instagram' });
+    });
+  }
+
+  // 5. click_tiktok
+  var ttLink = document.querySelector('a[href*="tiktok.com"]');
+  if (ttLink) {
+    ttLink.addEventListener('click', function() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'click_tiktok' });
+    });
+  }
+
+  // 6. scroll_depth_50 & scroll_depth_90
+  var fired50 = false, fired90 = false;
+  window.addEventListener('scroll', function() {
+    var scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    if (!fired50 && scrollPct >= 50) {
+      fired50 = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'scroll_depth_50' });
+    }
+    if (!fired90 && scrollPct >= 90) {
+      fired90 = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'scroll_depth_90' });
+    }
+  });
+
   // ── Back to Top ──
   const backToTop = document.getElementById('back-to-top');
   window.addEventListener('scroll', () => {
